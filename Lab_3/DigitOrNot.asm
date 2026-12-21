@@ -2,8 +2,8 @@
 .STACK 100H
 .DATA
     TestChar DB '8'
-    msgDigit DB 'Digit$'
-    msgNotDigit DB 'Not a digit$'
+    msg1 DB 'Digit$'
+    msg2 DB 'Not a digit$'
 
 .CODE
 MAIN PROC
@@ -17,13 +17,13 @@ MAIN PROC
     JA NOT_DIGIT
 
 DIGIT:
-    LEA DX, msgDigit
+    LEA DX, msg1
     MOV AH, 9
     INT 21H
     JMP EXIT
 
 NOT_DIGIT:
-    LEA DX, msgNotDigit
+    LEA DX, msg2
     MOV AH, 9
     INT 21H
 
